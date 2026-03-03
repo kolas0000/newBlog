@@ -1,5 +1,5 @@
 <?php
-$con = mysqli_connect('localhost', 'root', '', 'NewsBlog' );
+$con = mysqli_connect('MySQL-8.4', 'root', '', 'NewsBlog' );
 $username = $_COOKIE['username'];
 $resultUser = mysqli_fetch_assoc(mysqli_query($con, "select username, email from Users where username = '$username'"));
 
@@ -37,9 +37,14 @@ $resultUser = mysqli_fetch_assoc(mysqli_query($con, "select username, email from
                         <li class="nav-item">
                             <a class="nav-link" href="index.php">Главная страница</a>
                         </li>
+                         <?php if($_COOKIE["role"]== "admin"){ ?>
                         <li class="nav-item">
-                            <a class="nav-link" href="/CreateNews.php">Создать новость</a>
+                            <a class="nav-link" href="CreateNews.php">Создать новость</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Admin.php">Панель Админа</a>
+                        </li>
+                       <?php } ?>
                 </ul>
                
                    

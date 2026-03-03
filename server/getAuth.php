@@ -1,10 +1,17 @@
 <?php
-$con = mysqli_connect('localhost', 'root', '', 'NewsBlog' );
+$con = mysqli_connect('MySQL-8.4', 'root', '', 'NewsBlog' );
 $login = $_POST['login'];
 $password = $_POST['password'];
 
-if (mysqli_num_rows(mysqli_query($con, "SELECT username FROM Users WHERE username = '$login' and password = '$password';")) == 1) {
+
+
+
+if (mysqli_num_rows(mysqli_query($con, "SELECT username, role FROM Users WHERE username = '$login' and password = '$password';")) == 1) {
+   $roleArr = mysqli_fetch_assoc(mysqli_query($con, "select role from users where username = '$login'"));
+   $role = $roleArr['role']; 
   setcookie("username", $login, time() + 84600 * 7, "/");
+  setcookie("role", $role, time() + 84600 * 7, "/");
+  
    header("Location: ../index.php");
    exit();
 } else { ?>

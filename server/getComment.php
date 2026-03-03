@@ -1,5 +1,5 @@
 <?php
-$con = mysqli_connect('localhost', 'root', '', 'NewsBlog' );
+$con = mysqli_connect('MySQL-8.4', 'root', '', 'NewsBlog' );
 date_default_timezone_set('Asia/Yekaterinburg');
 
 $dateComment = date('Y-m-d h:i');

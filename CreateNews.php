@@ -1,5 +1,5 @@
 <?php
-$con = mysqli_connect('localhost', 'root', '', 'NewsBlog' );
+$con = mysqli_connect('MySQL-8.4', 'root', '', 'NewsBlog' );
 
 
 if (!isset($_COOKIE['username'])) {
@@ -39,9 +39,14 @@ $optionCategory = mysqli_fetch_all(mysqli_query($con, "Select * from Categories"
                         <li class="nav-item">
                             <a class="nav-link" href="/Home.php">Личный кабинет</a>
                         </li>
+                        <?php if($_COOKIE["role"]== "admin"){ ?>
                         <li class="nav-item">
                             <a class="nav-link" href="CreateNews.php">Создать новость</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Admin.php">Панель Админа</a>
+                        </li>
+                       <?php } ?>
                 </ul>
                
                    
@@ -74,7 +79,7 @@ $optionCategory = mysqli_fetch_all(mysqli_query($con, "Select * from Categories"
    <?php } ?>
 </select>
   </div>
-  <button type="submit" class="btn btn-primary">Отправить</button>
+  <button type="submit" class="btn btn-primary">Добавить новость</button>
 </form>
 </div>
 </div>

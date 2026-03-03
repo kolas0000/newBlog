@@ -37,9 +37,14 @@ if (!isset($_COOKIE['username'])) {
                         <li class="nav-item">
                             <a class="nav-link" href="/Home.php">Личный кабинет</a>
                         </li>
+                         <?php if($_COOKIE["role"]== "admin"){ ?>
                         <li class="nav-item">
                             <a class="nav-link" href="CreateNews.php">Создать новость</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Admin.php">Панель Админа</a>
+                        </li>
+                       <?php } ?>
                 </ul>
                
                    

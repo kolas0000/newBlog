@@ -1,5 +1,5 @@
 <?php
-$con = mysqli_connect('localhost', 'root', '', 'NewsBlog' );
+$con = mysqli_connect('MySQL-8.4', 'root', '', 'NewsBlog' );
 
 
 $tmp_file = $_FILES['Image']['tmp_name'];
